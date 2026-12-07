@@ -1,3 +1,13 @@
+import dayjs from 'dayjs'
+
+// 生成最近 count 天的日期（含今日），按从早到晚排列，格式：2024-05-14
+const getRecentDates = (count = 19) => {
+    const today = dayjs().startOf('day')
+    return Array.from({ length: count }, (_, i) =>
+        today.subtract(count - 1 - i, 'day').format('YYYY-MM-DD'),
+    )
+}
+
 const nodataGraphic = {
     type: 'text',
     left: 'center', // 居中
@@ -1279,10 +1289,7 @@ const genFiberOptionOfDevice = (deviceDataList, halfError, dataMode) => {
             name: '时间',
             type: 'category',
             boundaryGap: false,
-            data: ['2024-05-14', '2024-05-15', '2024-05-16', '2024-05-17', '2024-05-18',
-                '2024-05-19', '2024-05-20', '2024-05-21', '2024-05-22', '2024-05-23',
-                '2024-05-24', '2024-05-25', '2024-05-26', '2024-05-27', '2024-05-28',
-                '2024-05-29', '2024-05-30', '2024-05-31', '2024-06-01'],
+            data: getRecentDates(19),
             axisLabel: {
                 // 使用formatter函数来自定义标签的显示格式
                 formatter: function (value) {
